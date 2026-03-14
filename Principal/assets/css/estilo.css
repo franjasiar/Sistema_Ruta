@@ -1,0 +1,772 @@
+:root {
+    --primary-blue: #0055a4; /* Azul corporativo más vibrante */
+    --secondary-blue: #0093d7; /* Azul secundario más claro */
+    --accent-blue: #002d5a; /* Azul oscuro para contrastes */
+    --primary-gray: #58595b; /* Gris corporativo */
+    --secondary-gray: #a7a9ac; /* Gris medio */
+    --light-gray: #f2f2f2; /* Gris muy claro */
+    --white: #ffffff;
+    --success-green: #28a745;
+    --warning-orange: #fd7e14;
+    --info-teal: #17a2b8;
+    --gradient-1: linear-gradient(135deg, #0055a4, #0093d7);
+    --gradient-2: linear-gradient(135deg, #002d5a, #0055a4);
+    --gradient-3: linear-gradient(135deg, #58595b, #a7a9ac);
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 15px 25px rgba(0, 85, 164, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    color: #333;
+}
+
+/* Estilos del banner */
+.banner-derechos {
+    background: var(--gradient-2);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-derechos {
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-derechos::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    background: 
+        /* Patrón de puntos extremadamente sutiles */
+        radial-gradient(
+            circle at 30% 40%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 70% 60%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 40%
+        ),
+        /* Líneas diagonales ultra sutiles */
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 25px,
+            rgba(255, 255, 255, 0.01) 25px,
+            rgba(255, 255, 255, 0.01) 26px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 35px,
+            rgba(255, 255, 255, 0.01) 35px,
+            rgba(255, 255, 255, 0.01) 36px
+        );
+    animation: moveBackground 30s linear infinite;
+    transform-origin: center;
+    z-index: 1;
+}
+
+.banner-derechos::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        circle at 50% 50%,
+        transparent 0%,
+        rgba(0, 0, 0, 0.1) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes moveBackground {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(2deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* El contenido debe estar por encima */
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes float {
+    from { background-position: 0 0; }
+    to { background-position: 100px 100px; }
+}
+
+.carousel-item {
+    min-height: 350px;
+}
+
+.banner-content {
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.banner-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0, 45, 90, 0.95), rgba(0, 147, 215, 0.85));
+    z-index: 1;
+}
+
+.banner-content .container {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.banner-content .btn-light {
+    background: var(--white);
+    color: var(--primary-blue);
+    border: none;
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.banner-content .btn-light:hover {
+    background: var(--secondary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Tarjetas de información mejoradas */
+.card {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background: var(--white);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--gradient-1);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Estilos mejorados para iconos en tarjetas */
+.card i {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card:hover i {
+    transform: scale(1.2) rotate(5deg);
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Variantes de tarjetas por color */
+.card.border-primary {
+    border-left: 5px solid var(--primary-blue);
+}
+
+.card.border-info {
+    border-left: 5px solid var(--info-teal);
+}
+
+.card.border-secondary {
+    border-left: 5px solid var(--primary-gray);
+}
+
+.card.border-success {
+    border-left: 5px solid var(--success-green);
+}
+
+/* Iconos con fondo circular */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    color: var(--white);
+    margin: 0 auto 1rem;
+    transition: all 0.4s;
+    box-shadow: var(--shadow-sm);
+}
+
+.icon-circle i {
+    font-size: 2.5rem;
+    line-height: 80px;
+    color: var(--white);
+    -webkit-text-fill-color: var(--white);
+    background: none;
+}
+
+.card:hover .icon-circle {
+    transform: scale(1.1) rotate(360deg);
+    background: var(--gradient-2);
+    box-shadow: var(--shadow-md);
+}
+
+/* Tarjetas con degradado en el fondo */
+.card-gradient {
+    background: var(--gradient-1);
+    color: var(--white);
+}
+
+.card-gradient i {
+    color: var(--white);
+    -webkit-text-fill-color: var(--white);
+    background: none;
+}
+
+.card-gradient .btn-outline-light:hover {
+    background: var(--white);
+    color: var(--primary-blue);
+}
+
+/* Botones personalizados mejorados */
+.btn {
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: var(--gradient-1);
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: var(--gradient-2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-1);
+    border-color: transparent;
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Chatbot mejorado */
+.chat-container {
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(0, 85, 164, 0.1);
+}
+
+.message {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.user-message .bg-primary {
+    background: var(--gradient-1) !important;
+    border-radius: 20px 20px 5px 20px !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.bot-message .bg-light {
+    background-color: #f0e2ad !important;
+    border-radius: 20px 20px 20px 5px !important;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Badges interactivos mejorados */
+.badge {
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
+
+.badge:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.badge.bg-light {
+    background: var(--white) !important;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+}
+
+.badge.bg-light:hover {
+    background: var(--gradient-1) !important;
+    color: var(--white) !important;
+    border-color: transparent;
+}
+
+/* Footer mejorado */
+footer {
+    background: var(--gradient-2) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-1);
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s;
+    position: relative;
+    padding-left: 0;
+}
+
+footer a:hover {
+    color: var(--white) !important;
+    transform: translateX(10px);
+    text-decoration: none;
+}
+
+footer a::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+footer a:hover::before {
+    left: -5px;
+    opacity: 1;
+}
+
+/* Tablas mejoradas */
+.table {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table-primary {
+    background: var(--gradient-1);
+    color: var(--white);
+}
+
+.table thead th {
+    border-bottom: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(0, 85, 164, 0.05);
+    transition: all 0.3s;
+}
+
+/* Calendario mejorado */
+.table-bordered td {
+    transition: all 0.3s;
+    cursor: pointer;
+    padding: 10px !important;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.table-bordered td::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-1);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 0;
+}
+
+.table-bordered td:hover::before {
+    opacity: 0.1;
+}
+
+.table-bordered td.bg-success {
+    background: linear-gradient(135deg, #28a745, #20c997) !important;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.table-bordered td.bg-info {
+    background: linear-gradient(135deg, #17a2b8, #0dcaf0) !important;
+    color: var(--white);
+}
+
+/* Formularios mejorados */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 12px 15px;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.3rem rgba(0, 85, 164, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Modal mejorado */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--gradient-1);
+    color: var(--white);
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    padding: 0.5rem;
+    transition: all 0.3s;
+}
+
+.modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.modal-footer {
+    border-top: 2px solid #e9ecef;
+    padding: 1.5rem;
+}
+
+/* Animaciones adicionales */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: var(--shadow-sm);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: var(--shadow-md);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: var(--shadow-sm);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Estilo para el botón de chat flotante */
+.chat-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: pulse 2s infinite;
+}
+
+.chat-float:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.chat-float i {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Mejoras visuales adicionales */
+.bg-gradient-primary {
+    background: var(--gradient-1);
+}
+
+.bg-gradient-secondary {
+    background: var(--gradient-2);
+}
+
+.bg-gradient-gray {
+    background: var(--gradient-3);
+}
+
+.shadow-hover:hover {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* Stats cards mejoradas */
+.stat-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0,85,164,0.1) 0%, transparent 70%);
+    transform: rotate(45deg);
+    transition: all 0.6s;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card:hover::before {
+    transform: rotate(90deg) scale(1.2);
+}
+
+.stat-card i {
+    font-size: 3rem;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--primary-gray);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0;
+}
+
+/* Estilos específicos para los botones del calendario */
+.calendario-botones {
+    display: flex;
+    gap: 5px;
+}
+
+.calendario-botones .btn {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+.calendario-botones .btn i {
+    font-size: 0.8rem;
+}
+
+/* Reducir el tamaño de los botones de navegación del calendario */
+.calendario-nav .btn,
+.card .d-flex .btn {
+    padding: 4px 10px !important;
+    font-size: 0.8rem !important;
+    min-width: auto !important;
+}
+
+.card .d-flex .btn i {
+    font-size: 0.7rem !important;
+}
+
+/* Estilo específico para el botón "Hoy" */
+.card .d-flex .btn-outline-secondary {
+    padding: 4px 8px !important;
+    font-size: 0.75rem !important;
+}
+
+/* Ajuste para el contenedor de botones del calendario */
+.d-flex.justify-content-between .btn-group,
+.d-flex.justify-content-between > div {
+    gap: 4px;
+}
+
+/* Responsive mejorado */
+@media (max-width: 768px) {
+    .banner-content {
+        padding: 2rem !important;
+        text-align: center;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .card {
+        margin-bottom: 20px;
+    }
+    
+    .stat-card {
+        margin-bottom: 20px;
+    }
+    
+    .chat-float {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .calendario-nav .btn {
+        padding: 3px 8px !important;
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-1);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-2);
+}

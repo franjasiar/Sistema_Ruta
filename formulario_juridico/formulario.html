@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 800px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #555;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <title>Formulario Jurídico</title>
+
+  <script>
+    function validarFormulario() {
+      const email = document.forms[0]["email"].value;
+      const edad = document.forms[0]["edad"].value;
+      const nit = document.forms[0]["nit"].value;
+
+      if (edad <= 0 || edad > 120) {
+        alert("Por favor ingresa una edad válida.");
+        return false;
+      }
+      if (nit.length < 5 || isNaN(nit)) {
+        alert("Por favor ingresa un NIT válido (mínimo 5 números).");
+        return false;
+      }
+      if (!email.includes("@")) {
+        alert("Por favor ingresa un correo electrónico válido.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h1>Formulario de Registro</h1>
+  <form onsubmit="return validarFormulario()" action="insertar_formulario.php" method="POST" enctype="multipart/form-data">
+    <label>Fecha de Recepción:</label>
+    <input type="date" name="fecha_recepcion" required><br>
+    <label>Realizó Proceso:</label>
+    <input type="text" name="realizo_proceso" required><br>
+    <label>Entidad:</label>
+    <input type="text" name="entidad" required><br>
+    <label>Nombre Organización:</label>
+    <input type="text" name="nombre_organizacion" required><br>
+    <label>Razón Social:</label>
+    <input type="text" name="razon_social"><br>
+    <label>Personería Jurídica:</label>
+    <input type="text" name="personeria_juridica"><br>
+    <label>NIT:</label>
+    <input type="text" name="nit"><br>
+    <label>Correo Organización:</label>
+    <input type="email" name="correo_organizacion"><br>
+    <label>Dirección Organización:</label>
+    <input type="text" name="direccion_organizacion"><br>
+    <label>Territorio:</label>
+    <input type="text" name="territorio"><br>
+    <label>Municipio Organización:</label>
+    <input type="number" name="municipio_organizacion"><br>
+    <label>Departamento Organización:</label>
+    <input type="text" name="departamento_organizacion"><br>
+    <label>Teléfono organización:</label>
+    <input type="text" name="telefono_organizacion"><br>
+    <label>Nombre:</label>
+    <input type="text" name="nombre"><br>
+    <label>Nombre Identitario:</label>
+    <input type="text" name="nombre_identitario"><br>
+    <label>Número de Identificación:</label>
+    <input type="number" name="numero_identificacion"><br>
+    <label>Género:</label>
+    <input type="text" name="genero"><br>
+    <label>Otro Género:</label>
+    <input type="text" name="otro_genero"><br>
+    <label>Sexo:</label>
+    <input type="text" name="sexo"><br>
+    <label>Otro Sexo:</label>
+    <input type="text" name="otro_sexo"><br>
+    <label>Dirección:</label>
+    <input type="text" name="direccion"><br>
+    <label>Comuna:</label>
+    <input type="text" name="comuna"><br>
+    <label>Municipio:</label>
+    <input type="text" name="municipio"><br>
+    <label>Departamento:</label>
+    <input type="text" name="departamento"><br>
+    <label>Contacto:</label>
+    <input type="text" name="contacto"><br>
+    <label>Email:</label>
+    <input type="email" name="email"><br>
+    <label>Fecha:</label>
+    <input type="date" name="fecha"><br>
+    <label>Estado Civil:</label>
+    <input type="text" name="estado_civil"><br>
+    <label>Otro Estado Civil:</label>
+    <input type="text" name="otro_estado_civil"><br>
+    <label>Grupo Étnico:</label>
+    <input type="text" name="grupo_etnico"><br>
+    <label>Otro Grupo Étnico:</label>
+    <input type="text" name="otro_grupo_etnico"><br>
+    <label>Discapacidad:</label>
+    <input type="text" name="discapacidad"><br>
+    <label>Descripción Discapacidad:</label>
+    <input type="text" name="descripcion_discapacidad"><br>
+    <label>¿Es víctima?:</label>
+    <input type="text" name="victima"><br>
+    <label>Número Registro Víctima:</label>
+    <input type="number" name="numero_registro_victima"><br>
+    <label>Residente:</label>
+    <input type="text" name="residente"><br>
+    <label>Parentesco:</label>
+    <input type="text" name="parentesco"><br>
+    <label>Edad:</label>
+    <input type="number" name="edad"><br>
+    <label>Situación de Riesgo:</label>
+    <input type="text" name="situacion_riesgo"><br>
+    <label>Fecha del Hecho:</label>
+    <input type="date" name="fecha_hecho"><br>
+    <label>Medio Usado:</label>
+    <input type="text" name="medio_usado"><br>
+    <label>Materialización:</label>
+    <input type="text" name="materializacion"><br>
+    <label>Presuntos Autores:</label>
+    <input type="text" name="presuntos_autores"><br>
+    <label>Presencia en Territorio:</label>
+    <input type="text" name="presencia_territorio"><br>
+    <label>Hechos:</label>
+    <textarea name="hechos"></textarea><br>
+    <label>Remisión Caso:</label>
+    <input type="text" name="remision_caso"><br>
+    <label>Entidad (Remisión):</label>
+    <input type="text" name="entidad_remision"><br>
+    <label>Seguimiento:</label>
+    <textarea name="seguimiento"></textarea><br>
+    <label>Fecha Respuesta:</label>
+    <input type="date" name="fecha_respuesta"><br>
+    <label>Orientación Psicosocial:</label>
+    <input type="text" name="orientacion_psicosocial"><br>
+    <label>Relación Anexos:</label>
+    <textarea name="relacion_anexos"></textarea><br>
+    <label>Anexos:</label>
+    <input type="file" name="anexos"><br>
+    <label><input type="checkbox" name="proteccion_datos" value="1"> Acepto la protección de datos</label><br>
+    <input type="submit" value="Enviar Formulario">
+  </form>
+</body>
+</html>
